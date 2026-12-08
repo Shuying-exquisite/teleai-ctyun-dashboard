@@ -1388,7 +1388,7 @@ const server = http.createServer(async (req, res) => {
         accountsTotal: 0,
         onlineKeepAlive: 0,
         signedToday: 0,
-        currentTime: new Date().toISOString().replace('T', ' ').substring(0, 19),
+        currentTime: getBeijingTimeString(),
         isGuest: true
       });
       return;
