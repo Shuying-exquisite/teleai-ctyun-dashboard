@@ -1,4 +1,5 @@
 # 🌌 星辰AI云电脑 · 会话保活控制台
+## first 项目技术参考https://github.com/muyicn/ctyun-dashboard 
 
 面向 **星辰AI云电脑（TeleAI / TeleAgent）** 的**多账号会话保活 + 一键连桌面**自建控制台。
 
