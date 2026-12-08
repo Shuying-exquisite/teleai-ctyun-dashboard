@@ -1,0 +1,35 @@
+{
+  "name": "teleai-dashboard",
+  "version": "3.0.0",
+  "description": "星辰AI云电脑（TeleAI / TeleAgent）多账号会话保活控制中心",
+  "main": "server.js",
+  "keywords": [
+    "teleai",
+    "ctyun",
+    "云电脑",
+    "keepalive",
+    "session",
+    "dashboard"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shuying-exquisite/teleai-ctyun-dashboard.git"
+  },
+  "homepage": "https://github.com/Shuying-exquisite/teleai-ctyun-dashboard#readme",
+  "bugs": {
+    "url": "https://github.com/Shuying-exquisite/teleai-ctyun-dashboard/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node tests/syntax_check.js",
+    "test": "node tests/syntax_check.js && node tests/teleai_client.test.js && node tests/teleai_card_render.test.js",
+    "test:teleai": "node tests/teleai_client.test.js && node tests/teleai_card_render.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}
