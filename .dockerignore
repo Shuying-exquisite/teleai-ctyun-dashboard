@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log*
+data
+docs
+tools
+tests/mock_teleai_sapi.js
+.git
+.gitignore
+.gitattributes
+*.md
+LICENSE
+start_dashboard.bat

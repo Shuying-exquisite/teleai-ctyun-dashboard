@@ -59,6 +59,23 @@ Windows 也可以直接双击 `start_dashboard.bat`。
 - 首次启动自动创建管理员账号 **`admin` / `admin123`**，登录后请立刻在「修改密码」里改掉
 - 数据目录 `data/` 存放配置、加密主密钥、日志与会话，**已被 `.gitignore` 排除**，请勿提交
 
+## Docker 部署（推荐用于服务器）
+
+```bash
+git clone https://github.com/Shuying-exquisite/teleai-ctyun-dashboard.git
+cd teleai-ctyun-dashboard
+docker compose up -d --build
+```
+
+- 镜像基于 `node:20-alpine`，构建完约 140 MB
+- 端口 `8571` 直接映射到宿主机，容器内自带 `/api/status` 健康检查
+- `./data` 挂载到容器 `/app/data`，重建容器不丢配置、令牌和日志
+- `restart: always`，服务器重启后自动拉起
+- 查看日志：`docker logs -f teleai-dashboard`
+- 更新版本：`git pull && docker compose up -d --build`
+
+> 面板默认监听 `http://<服务器IP>:8571`，请务必在云厂商安全组放行该端口，并**第一时间改掉默认的 admin 密码**。
+
 ## 添加云电脑账号
 
 1. 浏览器登录 <https://agent.teleai.com.cn/teleagent>

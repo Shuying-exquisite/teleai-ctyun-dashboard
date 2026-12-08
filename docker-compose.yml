@@ -1,0 +1,19 @@
+services:
+  teleai-dashboard:
+    build: .
+    image: teleai-ctyun-dashboard:3.0.0
+    container_name: teleai-dashboard
+    restart: always
+    ports:
+      - "8571:8571"
+    environment:
+      - TZ=Asia/Shanghai
+      - NODE_ENV=production
+    volumes:
+      # 配置、令牌密文、日志持久化到宿主机，重建容器不丢
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
